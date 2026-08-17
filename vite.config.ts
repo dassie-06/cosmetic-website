@@ -7,6 +7,6 @@ export default defineConfig({
     react(),
     tailwindcss(),
     ],
-    base: "/final/",
+    base: "/cosmetic-website/",
   
 })
