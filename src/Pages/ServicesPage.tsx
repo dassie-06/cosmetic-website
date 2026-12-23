@@ -1,11 +1,23 @@
 import type { Page } from '../types'
 import Footer from '../components/Footer'
+import { useState } from 'react'
 
 interface ServicesPageProps {
   onNavigate: (p: Page) => void
 }
-
-const services = [
+interface Service {
+  id: number
+  title: string
+  category: string
+  price: string
+  duration: string | null
+  description: string
+  features: string[]
+  cta: string
+  ctaPage: Page
+  highlight: boolean
+}
+const initialServices = [
   {
     id: 1,
     title: 'Personalised Skin Analysis',
@@ -78,6 +90,7 @@ const services = [
     ctaPage: 'contact' as Page,
     highlight: false,
   },
+  
 ]
 
 const categoryColors: Record<string, string> = {
@@ -89,6 +102,14 @@ const categoryColors: Record<string, string> = {
 }
 
 export default function ServicesPage({ onNavigate }: ServicesPageProps) {
+  const [services, setServices] = useState<Service[]>(() => {
+  try {
+    const saved = localStorage.getItem('softeraglow_services')
+    return saved ? JSON.parse(saved) as Service[] : initialServices
+  } catch {
+    return initialServices
+  }
+})
   return (
     <div className="min-h-screen bg-[#fff8f8]">
       {/* Header */}

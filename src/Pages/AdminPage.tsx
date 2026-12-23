@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { products as initialProducts } from '../data'
 import type { Page, Product } from '../types'
 
@@ -43,18 +43,40 @@ function StatCard({ label, value, sub, color }: { label: string; value: string |
 
 export default function AdminPage({ onNavigate }: AdminPageProps) {
   const [tab, setTab] = useState<AdminTab>('overview')
-  const [products, setProducts] = useState<Product[]>(initialProducts)
-  const [services, setServices] = useState<ServiceItem[]>(initialServices)
+  const [products, setProducts] = useState<Product[]>(() => {
+    const savedProducts = localStorage.getItem("softeraglow_products");
+    return savedProducts
+    ? JSON.parse(savedProducts)
+    : initialProducts;
+  })
+  const [services, setServices] = useState<ServiceItem[]>(() => {
+    const savedServices = localStorage.getItem("softeraglow_services");
+    return savedServices
+    ? JSON.parse(savedServices)
+    : initialServices;
+  })
 
   // Product modal state
   const [productModal, setProductModal] = useState<{ open: boolean; mode: 'add' | 'edit'; data: Omit<Product, 'id'> & { id?: number } }>({
     open: false, mode: 'add', data: { ...emptyProduct },
   })
+  useEffect(() => {
+  localStorage.setItem(
+    "softeraglow_products",
+    JSON.stringify(products)
+  );
+}, [products]);
 
   // Service modal state
   const [serviceModal, setServiceModal] = useState<{ open: boolean; mode: 'add' | 'edit'; data: Partial<ServiceItem> & { id?: number } }>({
     open: false, mode: 'add', data: {},
   })
+  useEffect(() => {
+  localStorage.setItem(
+    "softeraglow_services",
+    JSON.stringify(services)
+  )
+}, [services]);
 
   const [deleteConfirm, setDeleteConfirm] = useState<{ type: 'product' | 'service'; id: number } | null>(null)
 

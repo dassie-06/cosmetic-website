@@ -91,7 +91,7 @@ onNavigate('home')
       {/* Left panel */}
       <div className="hidden lg:flex flex-1 relative bg-[#fce8ef] items-end p-16">
         <img
-          src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=900&h=1200&fit=crop&auto=format"
+          src="https://ucarecdn.com/d72f798a-edb6-4686-b1a0-8af2555c6654/-/format/auto/-/preview/3000x3000/-/quality/lighter/10-step-skincare-routine.jpg"
           alt="Skincare flatlay"
           className="absolute inset-0 w-full h-full object-cover"
         />

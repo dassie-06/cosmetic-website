@@ -17,7 +17,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
           <div className="relative">
             <div className="absolute -inset-4 rounded-[3rem] bg-[#f9d0de]/40 blur-2xl" />
-            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&h=500&fit=crop&auto=format" alt="Skincare ingredients flatlay" className="relative h-80 w-full rounded-3xl object-cover shadow-xl" />
+            <img src="https://atomicpharmacy.in/cdn/shop/articles/sensitive-skin.png?v=1784617128" alt="Skincare ingredients flatlay" className="relative h-80 w-full rounded-3xl object-cover shadow-xl" />
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { products } from '../data'
-import type { Page } from '../types'
+import { useState, useEffect } from 'react'
+import { products as initialProducts } from '../data'
+import type { Page, Product } from '../types'
 import ProductCard from '../components/ProductCard'
 import Footer from '../components/Footer'
 
@@ -13,6 +13,21 @@ const CATEGORIES = ['All', 'Cleanser', 'Toner', 'Essence', 'Serum', 'Ampoule', '
 export default function ShopPage({ onNavigate }: ShopPageProps) {
   const [filter, setFilter] = useState('All')
   const [sort, setSort] = useState('default')
+  const [products, setProducts] = useState<Product[]>(() => {
+    try {
+      const saved = localStorage.getItem('softeraglow_products')
+      return saved ? JSON.parse(saved) : initialProducts
+    } catch {
+      return initialProducts
+    }
+  })
+
+  useEffect(() => {
+    const saved = localStorage.getItem('softeraglow_products')
+    if (saved) {
+      setProducts(JSON.parse(saved))
+    }
+  }, [])
 
   const filtered = (filter === 'All' ? products : products.filter(p => p.category === filter))
     .slice()
@@ -21,6 +36,7 @@ export default function ShopPage({ onNavigate }: ShopPageProps) {
       if (sort === 'price-desc') return b.price - a.price
       if (sort === 'name') return a.name.localeCompare(b.name)
       return 0
+
     })
 
   return (

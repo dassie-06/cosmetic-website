@@ -40,7 +40,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <div className="relative">
             <div className="absolute -inset-4 bg-[#f9d0de]/40 rounded-[3rem] blur-2xl" />
             <img
-              src="https://images.saymedia-content.com/.image/t_share/MTgyODIyMjY1MjI5MzU0NDAz/korean-beauty-products.jpg"
+              src="https://luminousbeauty.nl/cdn/shop/articles/foto_blogpost_c7366b7e-7fb9-4a23-82ea-f4de474cd23f.jpg?v=1724231786"
               alt="Skincare products arrangement"
               className="relative w-full h-[420px] lg:h-[520px] object-cover rounded-3xl shadow-xl"
             />
